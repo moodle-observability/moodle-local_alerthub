@@ -5,9 +5,9 @@
 [![Moodle Plugin CI](https://github.com/moodle-observability/moodle-local_alerthub/actions/workflows/ci.yml/badge.svg)](https://github.com/moodle-observability/moodle-local_alerthub/actions/workflows/ci.yml)
 [![Documentation](https://github.com/moodle-observability/moodle-local_alerthub/actions/workflows/docs.yml/badge.svg)](https://github.com/moodle-observability/moodle-local_alerthub/actions/workflows/docs.yml)
 
-Alert hub for Moodle (`local_alerthub`). Other plugins raise and resolve alerts; the hub deduplicates them, routes them by source, category and severity, builds daily and weekly digests and records every delivery. Wherever possible the delivery goes through the Moodle Message API, so the web notification, e-mail and message processors such as [moodle-message_telegrambot](https://github.com/moodle-by-kelsoncm/moodle-message_telegrambot) are reused.
+Alert hub for Moodle (`local_alerthub`). Other plugins raise and resolve alerts; the hub deduplicates them, routes them by source, category and severity, builds daily and weekly digests and records every delivery. Wherever possible the delivery goes through the Moodle Message API, so the web notification, e-mail and message processors such as [moodle-message_telegrambot](https://github.com/moodle-by-kelsoncm/moodle-message_telegrambot) are reused. Shared destinations such as a Slack channel have their own channel (`alerthubchannel_slack`, incoming webhook).
 
-**Status:** 0.1.2 (alpha). Download it from the [releases](https://github.com/moodle-observability/moodle-local_alerthub/releases).
+**Status:** 0.2.0 (alpha). Download it from the [releases](https://github.com/moodle-observability/moodle-local_alerthub/releases).
 
 Documentation (English and Brazilian Portuguese): https://moodle-observability.github.io/moodle-local_alerthub/
 

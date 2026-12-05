@@ -31,6 +31,7 @@ final class result {
      * @param int $recipients How many received it.
      * @param string $error Error, without credentials.
      * @param bool $retry Whether trying again can work.
+     * @param int $retryafter Seconds the destination asked to wait before trying again (0: the usual pause).
      */
     public function __construct(
         /** @var bool Sent. */
@@ -41,6 +42,8 @@ final class result {
         public readonly string $error = '',
         /** @var bool Whether trying again can work. */
         public readonly bool $retry = true,
+        /** @var int Seconds the destination asked to wait before trying again. */
+        public readonly int $retryafter = 0,
     ) {
     }
 
@@ -59,9 +62,10 @@ final class result {
      *
      * @param string $error Error.
      * @param bool $retry Whether trying again can work.
+     * @param int $retryafter Seconds the destination asked to wait before trying again.
      * @return self
      */
-    public static function failure(string $error, bool $retry = true): self {
-        return new self(false, 0, $error, $retry);
+    public static function failure(string $error, bool $retry = true, int $retryafter = 0): self {
+        return new self(false, 0, $error, $retry, $retryafter);
     }
 }

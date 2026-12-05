@@ -118,6 +118,16 @@ final class channels {
                 $config[$field] = $data->$field;
             }
         }
+        // A secret left empty when editing keeps the stored value: the form never receives it.
+        $secrets = array_filter($class::secret_fields(), fn($field) => (string) ($config[$field] ?? '') === '');
+        if ($secrets && !empty($data->id)) {
+            $stored = self::decode((string) $DB->get_field('local_alerthub_channel', 'config', ['id' => (int) $data->id]));
+            foreach ($secrets as $field) {
+                if (isset($stored[$field])) {
+                    $config[$field] = $stored[$field];
+                }
+            }
+        }
         $row = (object) [
             'type' => $data->type,
             'name' => $data->name,
@@ -132,6 +142,34 @@ final class channels {
         }
         $row->timecreated = $row->timemodified;
         return (int) $DB->insert_record('local_alerthub_channel', $row);
+    }
+
+    /**
+     * Configuration of a channel for its form: the secret fields are left out.
+     *
+     * @param \stdClass $row Row of local_alerthub_channel.
+     * @return array
+     */
+    public static function form_config(\stdClass $row): array {
+        $config = self::decode((string) $row->config);
+        $class = self::class_name($row->type);
+        if (class_exists($class)) {
+            foreach ($class::secret_fields() as $field) {
+                unset($config[$field]);
+            }
+        }
+        return $config;
+    }
+
+    /**
+     * Masked values of the secret fields of a channel.
+     *
+     * @param \stdClass $row Row of local_alerthub_channel.
+     * @return array<string, string>
+     */
+    public static function masked_config(\stdClass $row): array {
+        $class = self::class_name($row->type);
+        return class_exists($class) ? $class::masked_config(self::decode((string) $row->config)) : [];
     }
 
     /**

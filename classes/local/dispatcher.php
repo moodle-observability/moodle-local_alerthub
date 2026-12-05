@@ -126,8 +126,9 @@ final class dispatcher {
             $DB->update_record('local_alerthub_delivery', $update);
             return 'failed';
         }
-        // 2, 4, 8 and 16 minutes.
-        $update->nextattempt = time() + 60 * (2 ** $update->attempts);
+        // 2, 4, 8 and 16 minutes, or longer when the destination asked (Retry-After), up to one hour.
+        $pause = max(60 * (2 ** $update->attempts), min($result->retryafter, HOURSECS));
+        $update->nextattempt = time() + $pause;
         $DB->update_record('local_alerthub_delivery', $update);
         return 'retried';
     }

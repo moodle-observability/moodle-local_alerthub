@@ -73,11 +73,11 @@ if ($action === 'edit') {
     }
     $form = new \local_alerthub\form\channel_form(
         new moodle_url($baseurl, ['action' => 'edit', 'id' => $id, 'type' => $type]),
-        ['type' => $type]
+        ['type' => $type, 'masked' => $row ? channels::masked_config($row) : []]
     );
     if ($row) {
         $form->set_data((object) (['id' => $row->id, 'type' => $row->type, 'name' => $row->name, 'enabled' => $row->enabled]
-            + channels::decode((string) $row->config)));
+            + channels::form_config($row)));
     }
     if ($form->is_cancelled()) {
         redirect($baseurl);

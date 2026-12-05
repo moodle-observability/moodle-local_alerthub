@@ -60,6 +60,18 @@ class channel_form extends \moodleform {
         $class = channels::class_name($type);
         if (class_exists($class)) {
             $class::config_form($mform);
+            // Secrets are never sent back: show them masked and keep them when the field is left empty.
+            foreach ((array) ($this->_customdata['masked'] ?? []) as $field => $masked) {
+                if ($mform->elementExists($field)) {
+                    $element = $mform->createElement(
+                        'static',
+                        'current_' . $field,
+                        get_string('currentsecret', 'local_alerthub'),
+                        s($masked) . '<br>' . get_string('currentsecretkeep', 'local_alerthub')
+                    );
+                    $mform->insertElementBefore($element, $field);
+                }
+            }
         }
         $this->add_action_buttons();
     }

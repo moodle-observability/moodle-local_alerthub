@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0 - 2026-12-05
+
+- `slack` channel (subplugin `alerthubchannel_slack`): posts alerts and digests to a Slack channel through an incoming
+  webhook, in mrkdwn, with Moodle's HTTP client. The webhook URL is stored encrypted, shown only masked and removed
+  from error messages. HTTP 429 and 5xx are retried, respecting `Retry-After`; 400, 403, 404 and 410 fail at once.
+  Digests are grouped by source and category and cut at the Slack limit with "and N more".
+- Channels can declare secret settings (`secret_fields()`, `masked_config()`): they are never sent back to the form
+  and are kept when the form leaves them empty.
+- A failed delivery waits at least the `Retry-After` the destination asked for, up to one hour.
+
 ## 0.1.2 - 2026-11-25
 
 - Credits of the Moodle Observability family; first public release.
