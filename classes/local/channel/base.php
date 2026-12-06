@@ -79,6 +79,26 @@ abstract class base {
     }
 
     /**
+     * Configuration fields that are secrets (tokens, webhook URLs): never sent back to the form, and kept when the
+     * form leaves them empty.
+     *
+     * @return string[]
+     */
+    public static function secret_fields(): array {
+        return [];
+    }
+
+    /**
+     * Masked values of the secret fields, shown in the form instead of the stored values.
+     *
+     * @param array $config Decrypted configuration.
+     * @return array<string, string> Field => masked value.
+     */
+    public static function masked_config(array $config): array {
+        return [];
+    }
+
+    /**
      * Validates the settings of the channel.
      *
      * @param array $data Form data.
