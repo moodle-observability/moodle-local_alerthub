@@ -51,8 +51,42 @@ final class hook_callbacks {
             'severity' => $severity,
             'category' => clean_param((string) ($alert['type'] ?? 'task'), PARAM_ALPHANUMEXT),
             'title' => (string) ($alert['title'] ?? $key),
-            'body' => (string) ($alert['details'] ?? ''),
+            'body' => self::taskmonitor_details($alert['details'] ?? []),
             'url' => (new \moodle_url('/admin/tool/task/scheduledtasks.php'))->out(false),
         ]);
+    }
+
+    /**
+     * Turns the details of a tool_taskmonitor alert into the alert body: one "name: value" line per item.
+     *
+     * The details come as an array (task class, counts, durations in seconds, Unix times); converting it with a
+     * plain cast printed "Array". Durations go through format_time() and times through userdate().
+     *
+     * @param mixed $details Details of the alert (array; a string is kept as it is).
+     * @return string Body text.
+     */
+    public static function taskmonitor_details($details): string {
+        if (is_string($details)) {
+            return $details;
+        }
+        if (!is_array($details)) {
+            return '';
+        }
+        $durations = ['faildelay', 'running', 'waiting'];
+        $times = ['lastcronstart', 'since'];
+        $lines = [];
+        foreach ($details as $name => $value) {
+            if (is_array($value) || is_object($value)) {
+                $value = json_encode($value, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+            } else if (in_array($name, $durations, true) && is_numeric($value)) {
+                $value = format_time((int) $value);
+            } else if (in_array($name, $times, true) && is_numeric($value)) {
+                $value = userdate((int) $value);
+            } else if (is_bool($value)) {
+                $value = $value ? 'true' : 'false';
+            }
+            $lines[] = $name . ': ' . $value;
+        }
+        return implode("\n", $lines);
     }
 }

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 - 2026-12-08
+
+- Alerts of `tool_taskmonitor`: the body lists the details one per line (`name: value`), with durations and times
+  formatted, instead of "Array".
+
 ## 0.2.0 - 2026-12-05
 
 - `slack` channel (subplugin `alerthubchannel_slack`): posts alerts and digests to a Slack channel through an incoming
